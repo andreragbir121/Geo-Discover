@@ -1,0 +1,10 @@
+<div class="card">
+  <img [src]="getFlagUrl()" [alt]="country.country + ' flag'" />
+  <div class="card-body">
+    <h3>{{ country.name }}</h3>
+    <p><strong>Country:</strong> {{ country.country }} ({{ country.country_code }})</p>
+    <p><strong>Population:</strong> {{ (country.population || 0) | number }}</p>
+    <p><strong>Timezone:</strong> {{ country.timezone }}</p>
+    <button (click)="onSelect()">Bookmark Location</button>
+  </div>
+</div>

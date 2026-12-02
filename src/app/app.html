@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <h1 class="logo">
+    <img src="earth.png" alt="Earth" class="logo-icon">
+    {{ title }}
+  </h1>
+
+  <div class="links">
+    <a routerLink="/" routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Explore Countries
+    </a>
+
+    <a routerLink="/request" routerLinkActive="active">
+      Request / Favourite Country
+    </a>
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

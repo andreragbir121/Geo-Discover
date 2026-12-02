@@ -1,0 +1,32 @@
+<div class="search-bar">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search country by name (e.g., Trinidad, Japan)..."
+    (keyup.enter)="onSearch()"
+  />
+  <button (click)="onSearch()">Search</button>
+  <button class="secondary" (click)="onReset()">Reset</button>
+</div>
+
+<!-- Bookmark Banner -->
+<div *ngIf="bookmarkedMessage" class="info-banner">
+  {{ bookmarkedMessage }}
+</div>
+
+<!-- Loading Indicator -->
+<div *ngIf="isLoading" class="status">Loading countries...</div>
+
+<!-- Error / Empty Result Message -->
+<div *ngIf="errorMessage && !isLoading" class="error-banner">
+  {{ errorMessage }}
+</div>
+
+<!-- Country Grid -->
+<div class="grid" *ngIf="!isLoading && countries.length > 0">
+  <app-country-card
+    *ngFor="let item of countries"
+    [country]="item"
+    (selectCountry)="handleBookmark($event)">
+  </app-country-card>
+</div>
