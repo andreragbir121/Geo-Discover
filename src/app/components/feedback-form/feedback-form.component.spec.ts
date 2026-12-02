@@ -17,7 +17,7 @@ describe('FeedbackFormComponent', () => {
 
   // Form validation test
   it('should mark form as invalid when empty or email format is wrong', () => {
-    expect(component.preferenceForm.valid).toBeFalse();
+    expect(component.preferenceForm.valid).toBeFalsy();
 
     component.preferenceForm.setValue({
       userName: 'Alex',
@@ -26,7 +26,7 @@ describe('FeedbackFormComponent', () => {
       notes: 'Great beaches'
     });
 
-    expect(component.preferenceForm.valid).toBeFalse();
+    expect(component.preferenceForm.valid).toBeFalsy();
     expect(component.f['email'].errors?.['email']).toBeTruthy();
   });
 });
